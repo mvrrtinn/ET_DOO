@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" prefWidth="430" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.smartfit.controller.FormularioController">
+    <padding>
+        <Insets top="18" right="22" bottom="18" left="22"/>
+    </padding>
+
+    <Label text="Registro / Edición de Membresía"/>
+
+    <TextField fx:id="txtCodigo" promptText="Código (Ej: SMF-1024)"/>
+    <ComboBox fx:id="cmbTipo" promptText="Seleccione Tipo de Plan" maxWidth="Infinity" onAction="#alternarCamposTipo"/>
+    <ComboBox fx:id="cmbEstado" promptText="Estado" maxWidth="Infinity"/>
+
+    <Separator/>
+    <Label text="Socio Asociado"/>
+    <CheckBox fx:id="chkNuevoSocio" text="Registrar socio nuevo" onAction="#alternarModoSocio"/>
+    <ComboBox fx:id="cmbSocioExistente" promptText="Seleccionar socio existente" maxWidth="Infinity"/>
+    <TextField fx:id="txtRutSocio" promptText="RUT Socio (Ej: 12.345.678-9)" disable="true"/>
+    <TextField fx:id="txtNombreSocio" promptText="Nombre Completo" disable="true"/>
+    <TextField fx:id="txtTelefonoSocio" promptText="Teléfono (9 dígitos)" disable="true"/>
+
+    <Separator/>
+    <Label text="Detalles Plan BLACK"/>
+    <TextField fx:id="txtInvitados" promptText="Invitados al mes (0 - 5)" disable="true"/>
+    <CheckBox fx:id="chkMasaje" text="Acceso a sillones de masaje" disable="true"/>
+
+    <Label text="Detalles Plan SMART"/>
+    <TextField fx:id="txtSede" promptText="Nombre de Sede Única" disable="true"/>
+    <TextField fx:id="txtMatricula" promptText="Matrícula Anual ($)" disable="true"/>
+
+    <HBox spacing="10" alignment="CENTER_RIGHT">
+        <Button text="Cancelar" onAction="#cerrarVentana"/>
+        <Button text="Guardar" onAction="#guardar"/>
+    </HBox>
+</VBox>
