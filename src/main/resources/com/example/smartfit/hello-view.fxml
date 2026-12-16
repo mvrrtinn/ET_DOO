@@ -9,26 +9,24 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox spacing="12" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.smartfit.controller.PrincipalController">
-    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+<VBox spacing="12" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.smartfit.controller.PrincipalController">
+    <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
 
-    <Label text="SMARTFIT - Gestión de Membresías"/>
+    <Label text="SMARTFIT - Gestión de Membresías" />
 
-    <HBox spacing="10" alignment="CENTER_LEFT">
-        <TextField fx:id="txtBuscar" promptText="Buscar por código (SMF-...) o nombre de socio..." HBox.hgrow="ALWAYS"/>
-        <Button text="Nueva Membresía" onAction="#abrirFormularioNuevo"/>
-        <Button text="Editar Seleccionada" onAction="#abrirFormularioEditar"/>
-        <Button text="Eliminar" onAction="#eliminarMembresia"/>
-    </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="10" />
 
     <TableView fx:id="tablaMembresias" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colCodigo" text="Código" prefWidth="100"/>
-            <TableColumn fx:id="colTipo" text="Plan" prefWidth="90"/>
-            <TableColumn fx:id="colSocio" text="Socio" prefWidth="180"/>
-            <TableColumn fx:id="colEstado" text="Estado" prefWidth="110"/>
-            <TableColumn fx:id="colCosto" text="Costo Mensual ($)" prefWidth="130"/>
+            <TableColumn fx:id="colCodigo" prefWidth="100" text="Código" />
+            <TableColumn fx:id="colTipo" prefWidth="90" text="Plan" />
+            <TableColumn fx:id="colSocio" prefWidth="180" text="Socio" />
+            <TableColumn fx:id="colEstado" prefWidth="110" text="Estado" />
+            <TableColumn fx:id="colCosto" prefWidth="130" text="Costo Mensual ($)" />
         </columns>
     </TableView>
+     <TextField fx:id="txtBuscar" promptText="Buscar por código (SMF-...) o nombre de socio..." />
+     <Button layoutY="1.0" onAction="#abrirFormularioEditar" text="Editar Seleccionada" />
+     <Button onAction="#eliminarMembresia" text="Eliminar" textAlignment="CENTER" />
+     <Button onAction="#abrirFormularioNuevo" text="Nueva Membresía" />
 </VBox>
